@@ -1,18 +1,19 @@
-🚀 Setup & Run
+# 🚀 WARP GUI
 
-🔹 1. Make main script executable
+Simple GUI wrapper for `warp-cli` on Linux (Kubuntu).
 
+## ⚙️ Setup & Run
+
+Make the main script executable:
+```bash
 chmod +x warp-gui/main.py
-
-🔹 2. Create desktop shortcut
-
-Create a .desktop file:
-
+```
+Create a desktop shortcut file:
+```bash
 ~/.local/share/applications/warp-gui.desktop
-
-
-🔹 3. Add configuration to .desktop file
-
+```
+Add the following content to the .desktop file:
+```bash
 [Desktop Entry]
 Name=WARP GUI
 Exec=python3 /path_to_warp-gui/main.py
@@ -20,11 +21,14 @@ Icon=network-vpn
 Type=Application
 Terminal=false
 Categories=Network;
-
-🔹 4. Notes
-
-Replace /path_to_warp-gui/ with the absolute path to your project directory
-Make sure python3 points to the correct environment (preferably venv if used)
-If the application does not appear in the menu, refresh KDE cache:
-
+```
+If the application does not appear in the KDE menu, refresh the system application cache:
+```bash
 kbuildsycoca5 --noincremental
+```
+Alternatively, restart your KDE session.
+
+⚠️ Notes
+Replace /path_to_warp-gui/ with the absolute path to your project directory
+It is recommended to use a virtual environment (venv) if dependencies are installed there
+Ensure warp-cli is installed and available in the system PATH
