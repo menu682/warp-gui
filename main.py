@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 from PyQt5 import QtWidgets, QtCore
 from form import Ui_Form
 import sys
@@ -42,10 +44,10 @@ class App(QtWidgets.QWidget):
         self.connect_btn.clicked.connect(connect)
         self.disconnect_btn.clicked.connect(disconnect)
 
-        # 🔥 Таймер замість while
+        # Таймер
         self.timer = QtCore.QTimer()
         self.timer.timeout.connect(self.update_ui)
-        self.timer.start(500)  # кожну секунду
+        self.timer.start(500)
 
     def update_ui(self):
         status = get_status()
