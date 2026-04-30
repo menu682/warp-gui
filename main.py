@@ -6,32 +6,6 @@ import sys
 import subprocess
 import re
 
-def run_command(cmd):
-    try:
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            timeout=3
-        )
-        return result.stdout
-    except subprocess.TimeoutExpired:
-        return ""
-
-def connect():
-    run_command(['warp-cli', 'connect'])
-
-def disconnect():
-    run_command(['warp-cli', 'disconnect'])
-
-def get_status():
-    temp = run_command(['warp-cli', 'status'])
-    match = re.search(r"Status update:\s*(\w+)", temp)
-    if match:
-        return match.group(1)
-    return "Unknown"
-
-
 class App(QtWidgets.QWidget):
     def __init__(self):
         super().__init__()
@@ -41,16 +15,41 @@ class App(QtWidgets.QWidget):
         self.connect_btn = self.ui.connect_btn
         self.disconnect_btn = self.ui.disconnect_btn
 
-        self.connect_btn.clicked.connect(connect)
-        self.disconnect_btn.clicked.connect(disconnect)
+        self.connect_btn.clicked.connect(self.connect)
+        self.disconnect_btn.clicked.connect(self.disconnect)
 
         # Таймер
         self.timer = QtCore.QTimer()
         self.timer.timeout.connect(self.update_ui)
         self.timer.start(500)
 
+    def run_command(self, cmd):
+        try:
+            result = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=3
+            )
+            return result.stdout
+        except subprocess.TimeoutExpired:
+            return ""
+
+    def connect(self):
+        self.run_command(['warp-cli', 'connect'])
+
+    def disconnect(self):
+        self.run_command(['warp-cli', 'disconnect'])
+
+    def get_status(self):
+        temp = self.run_command(['warp-cli', 'status'])
+        match = re.search(r"Status update:\s*(\w+)", temp)
+        if match:
+            return match.group(1)
+        return "Unknown"
+
     def update_ui(self):
-        status = get_status()
+        status = self.get_status()
 
         if status == 'Connected':
             self.connect_btn.setEnabled(False)
